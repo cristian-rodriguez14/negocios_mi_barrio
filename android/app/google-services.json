@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "179351685019",
+    "firebase_url": "https://negociosmibarrio-a2ce9-default-rtdb.firebaseio.com",
+    "project_id": "negociosmibarrio-a2ce9",
+    "storage_bucket": "negociosmibarrio-a2ce9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:179351685019:android:428316d1ea92db3d06c33e",
+        "android_client_info": {
+          "package_name": "com.cricaroca.NegociosMiBarrio"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "179351685019-kn2cuvfh15ahk9cvnipnp4hs6061hrui.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cricaroca.NegociosMiBarrio",
+            "certificate_hash": "3ac20b65551ae6077a6f3e7dc8a8e7b8964cbdf5"
+          }
+        },
+        {
+          "client_id": "179351685019-4061ptbv0rf5toqb9090sf3si5qfrdh0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYs_-T4csn4NLMB5Ihfb0JuYpySl3PvvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "179351685019-4061ptbv0rf5toqb9090sf3si5qfrdh0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
