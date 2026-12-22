@@ -15,9 +15,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mapTab => 'Mapa';
 
   @override
-  String get listTab => 'Lista';
-
-  @override
   String get openNow => 'Abierto ahora';
 
   @override
@@ -116,4 +113,71 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authUnknown => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get homeTab => 'Inicio';
+
+  @override
+  String get greeting => '¡Hola!';
+
+  @override
+  String greetingName(String name) {
+    return '¡Hola, $name!';
+  }
+
+  @override
+  String get homeQuestion => '¿Qué buscas hoy en tu barrio?';
+
+  @override
+  String get searchHint => 'Buscar por nombre o dirección';
+
+  @override
+  String get clearSearch => 'Borrar búsqueda';
+
+  @override
+  String get noResults => 'No encontramos negocios con esa búsqueda.';
+
+  @override
+  String get otherBusinesses => 'Otros negocios';
+
+  @override
+  String todayHours(String hours) {
+    return 'Hoy: $hours';
+  }
+
+  @override
+  String get allDay => '24 horas';
+
+  @override
+  String get closedToday => 'Hoy no abre';
+
+  @override
+  String get hoursUnknown => 'Horario sin registrar';
+
+  @override
+  String get signOutQuestion => '¿Quieres cerrar sesión?';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get categoryRestaurant => 'Restaurantes';
+
+  @override
+  String get categoryGroceries => 'Tiendas y panaderías';
+
+  @override
+  String get categoryHealth => 'Droguerías y salud';
+
+  @override
+  String get categoryHardware => 'Ferreterías';
+
+  @override
+  String get categoryBeauty => 'Belleza';
+
+  @override
+  String get categoryServices => 'Servicios';
+
+  @override
+  String get categoryOther => 'Otros';
 }

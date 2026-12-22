@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../domain/models/business.dart';
+import '../../domain/models/business_category.dart';
 import '../../domain/models/opening_hours.dart';
 
 /// Convierte un documento de la colección `businesses` en un [Business].
@@ -10,6 +11,7 @@ import '../../domain/models/opening_hours.dart';
 /// name: string
 /// address: string
 /// location: geopoint
+/// category: string  // opcional, un nombre de BusinessCategory
 /// openingHours: { "1": [{ open: 480, close: 1080 }], ... }  // opcional
 /// ```
 /// Lanza [FormatException] si el documento no cumple el formato.
@@ -23,6 +25,9 @@ Business businessFromDocument(String id, Map<String, dynamic> data) {
       Business(
         id: id,
         name: name,
+        category:
+            BusinessCategory.values.asNameMap()[data['category']] ??
+            BusinessCategory.other,
         address: address,
         latitude: location.latitude,
         longitude: location.longitude,

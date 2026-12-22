@@ -1,10 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-/// Sesión del usuario. Notifica cuando la sesión se abre o se cierra.
+/// Sesión del usuario. Notifica cuando se abre, se cierra o cambia el usuario.
+///
+/// La sesión se conserva al cerrar la app y solo termina con [signOut].
 ///
 /// Las operaciones lanzan un `AuthFailure` cuando no se pueden completar.
 abstract class AuthRepository extends ChangeNotifier {
   bool get isSignedIn;
+
+  /// `null` si no hay sesión o la cuenta no tiene nombre.
+  String? get userName;
 
   Future<void> signIn({required String email, required String password});
 

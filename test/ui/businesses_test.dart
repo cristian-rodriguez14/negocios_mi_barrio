@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:negocios_mi_barrio/app.dart';
@@ -7,6 +8,7 @@ import 'package:negocios_mi_barrio/data/repositories/business_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_auth_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_business_repository.dart';
 import 'package:negocios_mi_barrio/domain/models/business.dart';
+import 'package:negocios_mi_barrio/ui/businesses/widgets/business_card.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/fake_google_maps.dart';
@@ -32,27 +34,65 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('muestra los negocios en el mapa y en la lista', (tester) async {
+  Finder card(String name) => find.widgetWithText(BusinessCard, name);
+
+  testWidgets('con la sesión guardada abre en el inicio y muestra el mapa', (
+    tester,
+  ) async {
     await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+    expect(find.byType(SearchBar), findsOneWidget);
+
+    await tester.tap(find.text('Mapa'));
+    await tester.pumpAndSettle();
 
     expect(
       maps.markers.map((marker) => marker.infoWindow.title),
       sampleBusinesses.map((business) => business.name),
     );
+  });
 
-    await tester.tap(find.text('Lista'));
+  testWidgets('busca sin importar tildes y permite borrar', (tester) async {
+    await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+
+    await tester.enterText(find.byType(SearchBar), 'DROGUERIA');
     await tester.pumpAndSettle();
+    expect(find.byType(BusinessCard), findsOneWidget);
+    expect(card('Droguería 24 horas de ejemplo'), findsOneWidget);
+    expect(find.text('Abierto ahora (1)'), findsOneWidget);
+    expect(find.textContaining('Hoy: 24 horas'), findsOneWidget);
 
-    for (final business in sampleBusinesses) {
-      expect(find.text(business.name), findsOneWidget);
-    }
+    await tester.enterText(find.byType(SearchBar), 'zapatos');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('No encontramos negocios con esa búsqueda.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byTooltip('Borrar búsqueda'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BusinessCard), findsAtLeast(2));
+  });
+
+  testWidgets('filtra por categoría y la quita al tocarla otra vez', (
+    tester,
+  ) async {
+    await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+    final chip = find.widgetWithText(ChoiceChip, 'Belleza');
+    await tester.ensureVisible(chip);
+
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.byType(BusinessCard), findsOneWidget);
+    expect(card('Peluquería de ejemplo'), findsOneWidget);
+    expect(find.text('Horario sin registrar'), findsOneWidget);
+
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.byType(BusinessCard), findsAtLeast(2));
   });
 
   testWidgets('avisa cuando no hay negocios', (tester) async {
     await pumpApp(tester, const InMemoryBusinessRepository([]));
-    await tester.tap(find.text('Lista'));
-    await tester.pumpAndSettle();
-
     expect(find.text('Todavía no hay negocios registrados.'), findsOneWidget);
   });
 
@@ -64,7 +104,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No pudimos cargar los negocios.'), findsNothing);
-    expect(maps.markers, hasLength(sampleBusinesses.length));
+    expect(find.byType(BusinessCard), findsAtLeast(2));
   });
 }
 

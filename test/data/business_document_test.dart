@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:negocios_mi_barrio/data/models/business_document.dart';
+import 'package:negocios_mi_barrio/domain/models/business_category.dart';
 
 void main() {
   Map<String, dynamic> document({Object? openingHours}) => {
@@ -28,6 +29,17 @@ void main() {
     expect(business.latitude, 4.5);
     expect(business.longitude, -74.1);
     expect(business.openingHours.isOpenAt(DateTime(2026, 1, 5, 9)), isTrue);
+  });
+
+  test('una categoría ausente o desconocida es "otros"', () {
+    BusinessCategory categoryOf(Object? value) => businessFromDocument('abc', {
+      ...document(),
+      'category': value,
+    }).category;
+
+    expect(categoryOf('health'), BusinessCategory.health);
+    expect(categoryOf('otra'), BusinessCategory.other);
+    expect(categoryOf(null), BusinessCategory.other);
   });
 
   test('acepta un negocio sin horario', () {

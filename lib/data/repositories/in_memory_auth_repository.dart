@@ -1,7 +1,8 @@
 import '../../domain/models/auth_failure.dart';
 import 'auth_repository.dart';
 
-/// Cuentas en memoria, para desarrollo y pruebas. Se pierden al cerrar la app.
+/// Cuentas en memoria, para desarrollo y pruebas. A diferencia de
+/// Firebase, las cuentas y la sesión se pierden al cerrar la app.
 class InMemoryAuthRepository extends AuthRepository {
   InMemoryAuthRepository({bool isSignedIn = false}) : _isSignedIn = isSignedIn;
 
@@ -9,16 +10,22 @@ class InMemoryAuthRepository extends AuthRepository {
   static const demoPassword = 'demo1234';
 
   final Map<String, String> _passwordsByEmail = {demoEmail: demoPassword};
+  final Map<String, String> _namesByEmail = {demoEmail: 'Demo'};
+  String _email = demoEmail;
   bool _isSignedIn;
 
   @override
   bool get isSignedIn => _isSignedIn;
 
   @override
+  String? get userName => _isSignedIn ? _namesByEmail[_email] : null;
+
+  @override
   Future<void> signIn({required String email, required String password}) async {
     if (_passwordsByEmail[email] != password) {
       throw AuthFailure.invalidCredentials;
     }
+    _email = email;
     _setSignedIn(true);
   }
 
@@ -30,6 +37,8 @@ class InMemoryAuthRepository extends AuthRepository {
   }) async {
     if (_passwordsByEmail.containsKey(email)) throw AuthFailure.emailInUse;
     _passwordsByEmail[email] = password;
+    _namesByEmail[email] = name;
+    _email = email;
     _setSignedIn(true);
   }
 

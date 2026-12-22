@@ -20,7 +20,7 @@ App Flutter para ubicar en un mapa los negocios del barrio, con su dirección y 
    flutter run                                # datos reales de Firestore
    ```
 
-   Con los datos de ejemplo puedes entrar con `demo@ejemplo.com` y `demo1234`.
+   Con los datos de ejemplo puedes entrar con `demo@ejemplo.com` y `demo1234`. En esta versión la sesión se pierde al cerrar la app; con Firebase se conserva hasta que el usuario la cierra.
 
 ### Preparar Firebase
 
@@ -43,15 +43,15 @@ lib/
   config/                 Dependencias por entorno y constantes
   routing/                Rutas de la app (go_router)
   l10n/                   Textos en español; `generated/` se crea solo
-  domain/models/          Business, OpeningHours y AuthFailure, sin Flutter ni Firebase
+  domain/models/          Business, OpeningHours, categorías y AuthFailure, sin Flutter ni Firebase
   data/
     models/               Conversión entre Firestore y el dominio
     repositories/         Contratos de negocios y de sesión, y sus implementaciones
   ui/
     core/                 Tema y widgets compartidos
     auth/                 Inicio de sesión, registro y recuperar contraseña
-    home/                 Marco con la navegación inferior
-    businesses/           Mapa y lista
+    home/                 Pantalla principal y navegación inferior
+    businesses/           Mapa y tarjeta de cada negocio
       view_models/        Estado de la pantalla
       widgets/            Pantallas y sus partes
 test/                     Mismo orden que lib/

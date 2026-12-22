@@ -106,12 +106,6 @@ abstract class AppLocalizations {
   /// **'Mapa'**
   String get mapTab;
 
-  /// No description provided for @listTab.
-  ///
-  /// In es, this message translates to:
-  /// **'Lista'**
-  String get listTab;
-
   /// No description provided for @openNow.
   ///
   /// In es, this message translates to:
@@ -297,6 +291,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Algo salió mal. Inténtalo de nuevo.'**
   String get authUnknown;
+
+  /// No description provided for @homeTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get homeTab;
+
+  /// No description provided for @greeting.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Hola!'**
+  String get greeting;
+
+  /// No description provided for @greetingName.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Hola, {name}!'**
+  String greetingName(String name);
+
+  /// No description provided for @homeQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué buscas hoy en tu barrio?'**
+  String get homeQuestion;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o dirección'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar búsqueda'**
+  String get clearSearch;
+
+  /// No description provided for @noResults.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos negocios con esa búsqueda.'**
+  String get noResults;
+
+  /// No description provided for @otherBusinesses.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros negocios'**
+  String get otherBusinesses;
+
+  /// No description provided for @todayHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: {hours}'**
+  String todayHours(String hours);
+
+  /// No description provided for @allDay.
+  ///
+  /// In es, this message translates to:
+  /// **'24 horas'**
+  String get allDay;
+
+  /// No description provided for @closedToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy no abre'**
+  String get closedToday;
+
+  /// No description provided for @hoursUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Horario sin registrar'**
+  String get hoursUnknown;
+
+  /// No description provided for @signOutQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quieres cerrar sesión?'**
+  String get signOutQuestion;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @categoryRestaurant.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurantes'**
+  String get categoryRestaurant;
+
+  /// No description provided for @categoryGroceries.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiendas y panaderías'**
+  String get categoryGroceries;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In es, this message translates to:
+  /// **'Droguerías y salud'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryHardware.
+  ///
+  /// In es, this message translates to:
+  /// **'Ferreterías'**
+  String get categoryHardware;
+
+  /// No description provided for @categoryBeauty.
+  ///
+  /// In es, this message translates to:
+  /// **'Belleza'**
+  String get categoryBeauty;
+
+  /// No description provided for @categoryServices.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios'**
+  String get categoryServices;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros'**
+  String get categoryOther;
 }
 
 class _AppLocalizationsDelegate

@@ -8,18 +8,18 @@ import '../ui/auth/widgets/forgot_password_screen.dart';
 import '../ui/auth/widgets/login_screen.dart';
 import '../ui/auth/widgets/register_screen.dart';
 import '../ui/businesses/view_models/businesses_view_model.dart';
-import '../ui/businesses/widgets/business_list_screen.dart';
 import '../ui/businesses/widgets/business_map_screen.dart';
-import '../ui/home/widgets/home_shell.dart';
+import '../ui/home/widgets/app_shell.dart';
+import '../ui/home/widgets/home_screen.dart';
 import 'routes.dart';
 
 /// Rutas de la app. Sin sesión solo se puede entrar a las de [Routes.signedOut].
 GoRouter createRouter(AuthRepository auth) => GoRouter(
-  initialLocation: Routes.map,
+  initialLocation: Routes.home,
   refreshListenable: auth,
   redirect: (context, state) {
     final isSignedOutRoute = Routes.signedOut.contains(state.matchedLocation);
-    if (auth.isSignedIn) return isSignedOutRoute ? Routes.map : null;
+    if (auth.isSignedIn) return isSignedOutRoute ? Routes.home : null;
     return isSignedOutRoute ? null : Routes.login;
   },
   routes: [
@@ -30,22 +30,22 @@ GoRouter createRouter(AuthRepository auth) => GoRouter(
       // Vive dentro de la sesión: al cerrarla se cancela la lectura de datos.
       builder: (context, state, shell) => ChangeNotifierProvider(
         create: (context) => BusinessesViewModel(context.read()),
-        child: HomeShell(navigationShell: shell),
+        child: AppShell(navigationShell: shell),
       ),
       branches: [
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: Routes.map,
-              builder: (context, state) => const BusinessMapScreen(),
+              path: Routes.home,
+              builder: (context, state) => const HomeScreen(),
             ),
           ],
         ),
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: Routes.list,
-              builder: (context, state) => const BusinessListScreen(),
+              path: Routes.map,
+              builder: (context, state) => const BusinessMapScreen(),
             ),
           ],
         ),

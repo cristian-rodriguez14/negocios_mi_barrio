@@ -2,7 +2,6 @@
   "@@locale": "es",
   "appTitle": "Negocios de mi barrio",
   "mapTab": "Mapa",
-  "listTab": "Lista",
   "openNow": "Abierto ahora",
   "closedNow": "Cerrado",
   "emptyBusinesses": "Todavía no hay negocios registrados.",
@@ -40,5 +39,40 @@
   "authWeakPassword": "Elige una contraseña más segura.",
   "authTooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
   "authNetwork": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
-  "authUnknown": "Algo salió mal. Inténtalo de nuevo."
+  "authUnknown": "Algo salió mal. Inténtalo de nuevo.",
+  "homeTab": "Inicio",
+  "greeting": "¡Hola!",
+  "greetingName": "¡Hola, {name}!",
+  "@greetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuestion": "¿Qué buscas hoy en tu barrio?",
+  "searchHint": "Buscar por nombre o dirección",
+  "clearSearch": "Borrar búsqueda",
+  "noResults": "No encontramos negocios con esa búsqueda.",
+  "otherBusinesses": "Otros negocios",
+  "todayHours": "Hoy: {hours}",
+  "@todayHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "allDay": "24 horas",
+  "closedToday": "Hoy no abre",
+  "hoursUnknown": "Horario sin registrar",
+  "signOutQuestion": "¿Quieres cerrar sesión?",
+  "cancel": "Cancelar",
+  "categoryRestaurant": "Restaurantes",
+  "categoryGroceries": "Tiendas y panaderías",
+  "categoryHealth": "Droguerías y salud",
+  "categoryHardware": "Ferreterías",
+  "categoryBeauty": "Belleza",
+  "categoryServices": "Servicios",
+  "categoryOther": "Otros"
 }

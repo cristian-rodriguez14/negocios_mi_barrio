@@ -8,7 +8,7 @@ import 'auth_repository.dart';
 
 class FirebaseAuthRepository extends AuthRepository {
   FirebaseAuthRepository(this._auth) {
-    _subscription = _auth.authStateChanges().listen((_) => notifyListeners());
+    _subscription = _auth.userChanges().listen((_) => notifyListeners());
   }
 
   final FirebaseAuth _auth;
@@ -16,6 +16,9 @@ class FirebaseAuthRepository extends AuthRepository {
 
   @override
   bool get isSignedIn => _auth.currentUser != null;
+
+  @override
+  String? get userName => _auth.currentUser?.displayName;
 
   @override
   Future<void> signIn({required String email, required String password}) =>

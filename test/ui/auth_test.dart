@@ -43,7 +43,7 @@ void main() {
 
   final home = find.byType(NavigationBar);
 
-  testWidgets('inicia sesión, entra al mapa y puede cerrar sesión', (
+  testWidgets('inicia sesión, entra al inicio y puede cerrar sesión', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -58,7 +58,14 @@ void main() {
     await tap(tester, submit('Iniciar sesión'));
     expect(home, findsOneWidget);
 
+    expect(find.text('¡Hola, Demo!'), findsOneWidget);
+
     await tap(tester, find.byTooltip('Cerrar sesión'));
+    await tap(tester, find.text('Cancelar'));
+    expect(home, findsOneWidget);
+
+    await tap(tester, find.byTooltip('Cerrar sesión'));
+    await tap(tester, submit('Cerrar sesión'));
     expect(home, findsNothing);
     expect(submit('Iniciar sesión'), findsOneWidget);
   });
@@ -98,7 +105,7 @@ void main() {
     await fill(tester, 'Confirma la contraseña', 'clave-larga');
     await tap(tester, submit('Crear cuenta'));
 
-    expect(home, findsOneWidget);
+    expect(find.text('¡Hola, Ana!'), findsOneWidget);
   });
 
   testWidgets('no permite registrar un correo que ya tiene cuenta', (

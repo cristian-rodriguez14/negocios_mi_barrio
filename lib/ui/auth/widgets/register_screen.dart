@@ -40,7 +40,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       formKey: _formKey,
       title: l10n.registerTitle,
       submitLabel: l10n.register,
-      // Al terminar bien, el router lleva al mapa.
+      // Al terminar bien, el router lleva a la pantalla principal.
       onSubmit: () => context.read<AuthFormViewModel>().register(
         name: _name.text.trim(),
         email: _email.text.trim(),

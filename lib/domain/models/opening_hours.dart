@@ -13,12 +13,14 @@ class OpeningHours {
         ? DateTime.sunday
         : moment.weekday - 1;
 
-    return _shiftsOn(moment.weekday).any((s) => s.containsSameDay(minute)) ||
-        _shiftsOn(yesterday).any((s) => s.containsNextDay(minute));
+    return shiftsOn(moment.weekday).any((s) => s.containsSameDay(minute)) ||
+        shiftsOn(yesterday).any((s) => s.containsNextDay(minute));
   }
 
-  List<TimeRange> _shiftsOn(int weekday) =>
-      shiftsByWeekday[weekday] ?? const [];
+  /// Si no se registró ningún horario, no se puede afirmar que esté cerrado.
+  bool get isUnknown => shiftsByWeekday.isEmpty;
+
+  List<TimeRange> shiftsOn(int weekday) => shiftsByWeekday[weekday] ?? const [];
 }
 
 /// Un turno, en minutos desde la medianoche.
@@ -30,6 +32,9 @@ class TimeRange {
 
   final int open;
   final int close;
+
+  /// Si abre y cierra a la misma hora, atiende las 24 horas.
+  bool get isAllDay => open == close;
 
   bool get _crossesMidnight => close <= open;
 

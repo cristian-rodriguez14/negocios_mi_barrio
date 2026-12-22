@@ -37,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
       formKey: _formKey,
       title: l10n.signIn,
       submitLabel: l10n.signIn,
-      // Al terminar bien, el router lleva al mapa.
+      // Al terminar bien, el router lleva a la pantalla principal.
       onSubmit: () => context.read<AuthFormViewModel>().signIn(
         email: _email.text.trim(),
         password: _password.text,
