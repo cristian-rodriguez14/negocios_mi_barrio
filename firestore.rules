@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /businesses/{businessId} {
+      allow read: if request.auth != null;
+      // Cualquiera puede registrarse, así que agregar negocios desde la app
+      // requiere definir antes quién tiene permiso.
+      allow write: if false;
+    }
+  }
+}
