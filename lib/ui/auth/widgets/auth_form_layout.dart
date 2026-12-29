@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../domain/models/auth_failure.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../view_models/auth_form_view_model.dart';
+import 'auth_failure_message.dart';
 
 /// Diseño común de los formularios de cuenta: título, campos, error y botón.
 class AuthFormLayout extends StatelessWidget {
@@ -57,7 +57,7 @@ class AuthFormLayout extends StatelessWidget {
                         Semantics(
                           liveRegion: true,
                           child: Text(
-                            _messageFor(failure, AppLocalizations.of(context)),
+                            failure.message(AppLocalizations.of(context)),
                             style: TextStyle(color: theme.colorScheme.error),
                           ),
                         ),
@@ -85,15 +85,4 @@ class AuthFormLayout extends StatelessWidget {
       ),
     );
   }
-
-  static String _messageFor(AuthFailure failure, AppLocalizations l10n) =>
-      switch (failure) {
-        AuthFailure.invalidCredentials => l10n.authInvalidCredentials,
-        AuthFailure.emailInUse => l10n.authEmailInUse,
-        AuthFailure.invalidEmail => l10n.emailInvalid,
-        AuthFailure.weakPassword => l10n.authWeakPassword,
-        AuthFailure.tooManyRequests => l10n.authTooManyRequests,
-        AuthFailure.network => l10n.authNetwork,
-        AuthFailure.unknown => l10n.authUnknown,
-      };
 }

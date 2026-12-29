@@ -34,7 +34,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return BusinessesBuilder(
       builder: (context, businesses) => ListView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        // Abajo queda espacio para el botón de agregar.
+        padding: const EdgeInsets.only(top: 16, bottom: 88),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
           _Padded(

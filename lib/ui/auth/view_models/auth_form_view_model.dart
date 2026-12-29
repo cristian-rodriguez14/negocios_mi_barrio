@@ -28,6 +28,14 @@ class AuthFormViewModel extends ChangeNotifier {
     () => _repository.register(name: name, email: email, password: password),
   );
 
+  void clearFailure() {
+    _failure = null;
+    notifyListeners();
+  }
+
+  Future<bool> updateName(String name) =>
+      _submit(() => _repository.updateName(name));
+
   Future<bool> sendPasswordReset({required String email}) =>
       _submit(() => _repository.sendPasswordReset(email: email));
 

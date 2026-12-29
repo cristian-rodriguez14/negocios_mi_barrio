@@ -417,6 +417,174 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Otros'**
   String get categoryOther;
+
+  /// No description provided for @profileTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil'**
+  String get profileTab;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar datos'**
+  String get editProfile;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardamos tus datos.'**
+  String get profileSaved;
+
+  /// No description provided for @noName.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nombre'**
+  String get noName;
+
+  /// No description provided for @addBusiness.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar negocio'**
+  String get addBusiness;
+
+  /// No description provided for @category.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get category;
+
+  /// No description provided for @address.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get address;
+
+  /// No description provided for @pointLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Punto en el mapa'**
+  String get pointLabel;
+
+  /// No description provided for @choosePoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir en el mapa'**
+  String get choosePoint;
+
+  /// No description provided for @changePoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar punto'**
+  String get changePoint;
+
+  /// No description provided for @pointChosen.
+  ///
+  /// In es, this message translates to:
+  /// **'Punto elegido'**
+  String get pointChosen;
+
+  /// No description provided for @pointRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige dónde queda el negocio.'**
+  String get pointRequired;
+
+  /// No description provided for @pointHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el mapa donde queda el negocio.'**
+  String get pointHelp;
+
+  /// No description provided for @usePoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar este punto'**
+  String get usePoint;
+
+  /// No description provided for @openingHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Horario'**
+  String get openingHours;
+
+  /// No description provided for @openingHoursHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Los días sin turnos aparecerán como cerrados. Si no agregas ninguno, el horario quedará sin registrar.'**
+  String get openingHoursHelp;
+
+  /// No description provided for @addShift.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar turno'**
+  String get addShift;
+
+  /// No description provided for @removeShift.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar turno'**
+  String get removeShift;
+
+  /// No description provided for @copyToAllDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar a todos los días'**
+  String get copyToAllDays;
+
+  /// No description provided for @opensAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora de apertura'**
+  String get opensAt;
+
+  /// No description provided for @closesAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora de cierre'**
+  String get closesAt;
+
+  /// No description provided for @shiftOverlaps.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese turno se cruza con otro del mismo día.'**
+  String get shiftOverlaps;
+
+  /// No description provided for @saveBusiness.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar negocio'**
+  String get saveBusiness;
+
+  /// No description provided for @businessSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregamos el negocio.'**
+  String get businessSaved;
+
+  /// No description provided for @businessPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo guardamos en el teléfono. Se subirá cuando haya conexión.'**
+  String get businessPending;
+
+  /// No description provided for @businessPermissionDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta no tiene permiso para agregar negocios.'**
+  String get businessPermissionDenied;
+
+  /// No description provided for @businessSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar el negocio. Inténtalo de nuevo.'**
+  String get businessSaveError;
 }
 
 class _AppLocalizationsDelegate

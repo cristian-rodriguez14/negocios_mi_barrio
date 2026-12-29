@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/business.dart';
-import '../../../domain/models/opening_hours.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'business_category_style.dart';
+import 'shift_format.dart';
 
 /// Resumen de un negocio: categoría, dirección, estado y horario de hoy.
 class BusinessCard extends StatelessWidget {
@@ -70,17 +70,7 @@ class BusinessCard extends StatelessWidget {
     final shifts = business.openingHours.shiftsOn(now.weekday);
     if (shifts.isEmpty) return l10n.closedToday;
     return l10n.todayHours(
-      shifts.map((shift) => _formatShift(context, shift)).join(', '),
+      shifts.map((shift) => formatShift(context, shift)).join(', '),
     );
-  }
-
-  static String _formatShift(BuildContext context, TimeRange shift) {
-    if (shift.isAllDay) return AppLocalizations.of(context).allDay;
-
-    String format(int minutes) => TimeOfDay(
-      hour: minutes ~/ 60 % 24,
-      minute: minutes % 60,
-    ).format(context);
-    return '${format(shift.open)} – ${format(shift.close)}';
   }
 }

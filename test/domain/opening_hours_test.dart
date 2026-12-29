@@ -30,6 +30,27 @@ void main() {
     expect(hours.isOpenAt(monday(15)), isTrue);
   });
 
+  test('detecta turnos que se cruzan', () {
+    const morning = TimeRange(open: 8 * 60, close: 12 * 60);
+    const night = TimeRange(open: 18 * 60, close: 2 * 60);
+    const allDay = TimeRange(open: 0, close: 0);
+
+    expect(morning.overlaps(night), isFalse);
+    expect(
+      morning.overlaps(const TimeRange(open: 12 * 60, close: 14 * 60)),
+      isFalse,
+    );
+    expect(
+      morning.overlaps(const TimeRange(open: 11 * 60, close: 14 * 60)),
+      isTrue,
+    );
+    expect(
+      night.overlaps(const TimeRange(open: 22 * 60, close: 23 * 60)),
+      isTrue,
+    );
+    expect(allDay.overlaps(morning), isTrue);
+  });
+
   test('un día sin turnos está cerrado', () {
     expect(const OpeningHours({}).isOpenAt(monday(12)), isFalse);
   });

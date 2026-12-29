@@ -13,6 +13,7 @@ import '../../domain/models/opening_hours.dart';
 /// location: geopoint
 /// category: string  // opcional, un nombre de BusinessCategory
 /// openingHours: { "1": [{ open: 480, close: 1080 }], ... }  // opcional
+/// createdBy: string  // UID de quien lo agregó; falta en los de la consola
 /// ```
 /// Lanza [FormatException] si el documento no cumple el formato.
 Business businessFromDocument(String id, Map<String, dynamic> data) {
@@ -36,6 +37,30 @@ Business businessFromDocument(String id, Map<String, dynamic> data) {
     _ => throw const FormatException('Faltan name, address o location'),
   };
 }
+
+/// Inverso de [businessFromDocument], para guardar un negocio nuevo.
+Map<String, dynamic> businessToDocument({
+  required String name,
+  required BusinessCategory category,
+  required String address,
+  required double latitude,
+  required double longitude,
+  required OpeningHours openingHours,
+  required String createdBy,
+}) => {
+  'name': name,
+  'category': category.name,
+  'address': address,
+  'location': GeoPoint(latitude, longitude),
+  'openingHours': {
+    for (final MapEntry(key: day, value: shifts)
+        in openingHours.shiftsByWeekday.entries)
+      '$day': [
+        for (final shift in shifts) {'open': shift.open, 'close': shift.close},
+      ],
+  },
+  'createdBy': createdBy,
+};
 
 OpeningHours _openingHours(Object? value) => switch (value) {
   null => const OpeningHours({}),

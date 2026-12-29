@@ -29,7 +29,9 @@ La versión con datos reales necesita, en la consola de Firebase:
 1. **Authentication**: habilitar el proveedor *Correo electrónico/contraseña*.
 2. **Firestore Database**: crear la base (es distinta de Realtime Database) y publicar `firestore.rules`, pegándolo en la pestaña *Reglas* o con `firebase deploy --only firestore:rules`.
 
-Las reglas permiten leer a quien tenga cuenta, pero nadie puede escribir desde la app todavía. Por ahora los negocios se agregan desde la consola, en la colección `businesses`, con el formato descrito en `lib/data/models/business_document.dart`.
+3. **Permiso para agregar negocios**: copiar tu *UID* de *Authentication > Users* y crear en Firestore la colección `admins` con un documento cuyo ID sea ese UID. Puede quedar sin campos.
+
+Las reglas permiten leer a quien tenga cuenta y agregar negocios solo a quien esté en `admins`. Editar o borrar un negocio todavía se hace desde la consola. El formato de la colección `businesses` está en `lib/data/models/business_document.dart`.
 
 ## Estructura
 
@@ -51,8 +53,9 @@ lib/
     core/                 Tema y widgets compartidos
     auth/                 Inicio de sesión, registro y recuperar contraseña
     home/                 Pantalla principal y navegación inferior
-    businesses/           Mapa y tarjeta de cada negocio
-      view_models/        Estado de la pantalla
+    profile/              Datos del usuario y su edición
+    businesses/           Mapa, tarjeta y formulario para agregar negocios
+      view_models/        Estado de las pantallas
       widgets/            Pantallas y sus partes
 test/                     Mismo orden que lib/
 ```

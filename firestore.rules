@@ -2,11 +2,35 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Cualquiera puede registrarse, así que tener cuenta no basta para
+    // escribir. Los administradores se definen en la consola de Firebase: un
+    // documento en `admins` cuyo ID es el UID del usuario.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isText(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    function isValidBusiness(data) {
+      return data.keys().hasOnly(
+          ['name', 'category', 'address', 'location', 'openingHours', 'createdBy'])
+        && isText(data.name, 100)
+        && isText(data.category, 30)
+        && isText(data.address, 200)
+        && data.location is latlng
+        && data.openingHours is map
+        && data.openingHours.keys().hasOnly(['1', '2', '3', '4', '5', '6', '7'])
+        && data.createdBy == request.auth.uid;
+    }
+
     match /businesses/{businessId} {
       allow read: if request.auth != null;
-      // Cualquiera puede registrarse, así que agregar negocios desde la app
-      // requiere definir antes quién tiene permiso.
-      allow write: if false;
+      allow create: if isAdmin() && isValidBusiness(request.resource.data);
+      // Editar y borrar todavía se hace desde la consola.
+      allow update, delete: if false;
     }
   }
 }

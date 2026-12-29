@@ -1,14 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../routing/routes.dart';
+import '../../businesses/view_models/businesses_view_model.dart';
+import '../../businesses/widgets/map_position.dart';
 import 'sign_out_button.dart';
 
 /// Marco común con la barra superior y la navegación inferior.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
+  static const _profileIndex = 2;
+
   final StatefulNavigationShell navigationShell;
+
+  void _addBusiness(BuildContext context) {
+    final businesses = context.read<BusinessesViewModel>().businesses;
+    context.push(
+      Routes.addBusiness,
+      extra: initialMapPosition(businesses ?? const []),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +34,15 @@ class AppShell extends StatelessWidget {
         actions: const [SignOutButton()],
       ),
       body: navigationShell,
+      // Al centro, para no tapar los controles de zoom del mapa.
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: navigationShell.currentIndex == _profileIndex
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => _addBusiness(context),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addBusiness),
+            ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: navigationShell.goBranch,
@@ -33,6 +56,11 @@ class AppShell extends StatelessWidget {
             icon: const Icon(Icons.map_outlined),
             selectedIcon: const Icon(Icons.map),
             label: l10n.mapTab,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: l10n.profileTab,
           ),
         ],
       ),

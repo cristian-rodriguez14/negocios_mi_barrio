@@ -22,7 +22,7 @@ void main() {
       MultiProvider(
         providers: providersFor(
           auth: auth,
-          businesses: const InMemoryBusinessRepository([]),
+          businesses: InMemoryBusinessRepository(const []),
         ),
         child: const App(),
       ),

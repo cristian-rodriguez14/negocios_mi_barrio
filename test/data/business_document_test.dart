@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:negocios_mi_barrio/data/models/business_document.dart';
 import 'package:negocios_mi_barrio/domain/models/business_category.dart';
+import 'package:negocios_mi_barrio/domain/models/opening_hours.dart';
 
 void main() {
   Map<String, dynamic> document({Object? openingHours}) => {
@@ -29,6 +30,30 @@ void main() {
     expect(business.latitude, 4.5);
     expect(business.longitude, -74.1);
     expect(business.openingHours.isOpenAt(DateTime(2026, 1, 5, 9)), isTrue);
+  });
+
+  test('lo que se guarda se vuelve a leer igual', () {
+    final data = businessToDocument(
+      name: 'Tienda',
+      category: BusinessCategory.groceries,
+      address: 'Calle 1',
+      latitude: 4.5,
+      longitude: -74.1,
+      openingHours: const OpeningHours({
+        DateTime.monday: [TimeRange(open: 480, close: 1080)],
+      }),
+      createdBy: 'uid',
+    );
+    final business = businessFromDocument('abc', data);
+
+    expect(data['createdBy'], 'uid');
+    expect(business.name, 'Tienda');
+    expect(business.category, BusinessCategory.groceries);
+    expect(business.address, 'Calle 1');
+    expect(business.latitude, 4.5);
+    expect(business.longitude, -74.1);
+    final shift = business.openingHours.shiftsOn(DateTime.monday).single;
+    expect((shift.open, shift.close), (480, 1080));
   });
 
   test('una categoría ausente o desconocida es "otros"', () {

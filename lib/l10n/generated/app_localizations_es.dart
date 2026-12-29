@@ -180,4 +180,92 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get categoryOther => 'Otros';
+
+  @override
+  String get profileTab => 'Perfil';
+
+  @override
+  String get editProfile => 'Editar datos';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get profileSaved => 'Guardamos tus datos.';
+
+  @override
+  String get noName => 'Sin nombre';
+
+  @override
+  String get addBusiness => 'Agregar negocio';
+
+  @override
+  String get category => 'Categoría';
+
+  @override
+  String get address => 'Dirección';
+
+  @override
+  String get pointLabel => 'Punto en el mapa';
+
+  @override
+  String get choosePoint => 'Elegir en el mapa';
+
+  @override
+  String get changePoint => 'Cambiar punto';
+
+  @override
+  String get pointChosen => 'Punto elegido';
+
+  @override
+  String get pointRequired => 'Elige dónde queda el negocio.';
+
+  @override
+  String get pointHelp => 'Toca el mapa donde queda el negocio.';
+
+  @override
+  String get usePoint => 'Usar este punto';
+
+  @override
+  String get openingHours => 'Horario';
+
+  @override
+  String get openingHoursHelp =>
+      'Los días sin turnos aparecerán como cerrados. Si no agregas ninguno, el horario quedará sin registrar.';
+
+  @override
+  String get addShift => 'Agregar turno';
+
+  @override
+  String get removeShift => 'Quitar turno';
+
+  @override
+  String get copyToAllDays => 'Copiar a todos los días';
+
+  @override
+  String get opensAt => 'Hora de apertura';
+
+  @override
+  String get closesAt => 'Hora de cierre';
+
+  @override
+  String get shiftOverlaps => 'Ese turno se cruza con otro del mismo día.';
+
+  @override
+  String get saveBusiness => 'Guardar negocio';
+
+  @override
+  String get businessSaved => 'Agregamos el negocio.';
+
+  @override
+  String get businessPending =>
+      'Lo guardamos en el teléfono. Se subirá cuando haya conexión.';
+
+  @override
+  String get businessPermissionDenied =>
+      'Tu cuenta no tiene permiso para agregar negocios.';
+
+  @override
+  String get businessSaveError =>
+      'No pudimos guardar el negocio. Inténtalo de nuevo.';
 }

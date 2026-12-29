@@ -21,6 +21,9 @@ class InMemoryAuthRepository extends AuthRepository {
   String? get userName => _isSignedIn ? _namesByEmail[_email] : null;
 
   @override
+  String? get userEmail => _isSignedIn ? _email : null;
+
+  @override
   Future<void> signIn({required String email, required String password}) async {
     if (_passwordsByEmail[email] != password) {
       throw AuthFailure.invalidCredentials;
@@ -40,6 +43,12 @@ class InMemoryAuthRepository extends AuthRepository {
     _namesByEmail[email] = name;
     _email = email;
     _setSignedIn(true);
+  }
+
+  @override
+  Future<void> updateName(String name) async {
+    _namesByEmail[_email] = name;
+    notifyListeners();
   }
 
   @override

@@ -11,6 +11,9 @@ abstract class AuthRepository extends ChangeNotifier {
   /// `null` si no hay sesión o la cuenta no tiene nombre.
   String? get userName;
 
+  /// `null` si no hay sesión.
+  String? get userEmail;
+
   Future<void> signIn({required String email, required String password});
 
   /// Crea la cuenta y deja la sesión iniciada.
@@ -19,6 +22,8 @@ abstract class AuthRepository extends ChangeNotifier {
     required String email,
     required String password,
   });
+
+  Future<void> updateName(String name);
 
   /// Envía el correo para cambiar la contraseña. No revela si la cuenta existe.
   Future<void> sendPasswordReset({required String email});

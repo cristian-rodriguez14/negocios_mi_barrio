@@ -39,7 +39,7 @@ void main() {
   testWidgets('con la sesión guardada abre en el inicio y muestra el mapa', (
     tester,
   ) async {
-    await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+    await pumpApp(tester, InMemoryBusinessRepository(sampleBusinesses));
     expect(find.byType(SearchBar), findsOneWidget);
 
     await tester.tap(find.text('Mapa'));
@@ -52,7 +52,7 @@ void main() {
   });
 
   testWidgets('busca sin importar tildes y permite borrar', (tester) async {
-    await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+    await pumpApp(tester, InMemoryBusinessRepository(sampleBusinesses));
 
     await tester.enterText(find.byType(SearchBar), 'DROGUERIA');
     await tester.pumpAndSettle();
@@ -76,7 +76,7 @@ void main() {
   testWidgets('filtra por categoría y la quita al tocarla otra vez', (
     tester,
   ) async {
-    await pumpApp(tester, const InMemoryBusinessRepository(sampleBusinesses));
+    await pumpApp(tester, InMemoryBusinessRepository(sampleBusinesses));
     final chip = find.widgetWithText(ChoiceChip, 'Belleza');
     await tester.ensureVisible(chip);
 
@@ -92,7 +92,7 @@ void main() {
   });
 
   testWidgets('avisa cuando no hay negocios', (tester) async {
-    await pumpApp(tester, const InMemoryBusinessRepository([]));
+    await pumpApp(tester, InMemoryBusinessRepository(const []));
     expect(find.text('Todavía no hay negocios registrados.'), findsOneWidget);
   });
 
@@ -108,12 +108,14 @@ void main() {
   });
 }
 
-class _FailsOnceRepository implements BusinessRepository {
+class _FailsOnceRepository extends InMemoryBusinessRepository {
+  _FailsOnceRepository() : super(sampleBusinesses);
+
   bool _failed = false;
 
   @override
   Stream<List<Business>> watchBusinesses() {
-    if (_failed) return Stream.value(sampleBusinesses);
+    if (_failed) return super.watchBusinesses();
     _failed = true;
     return Stream.error(Exception('sin conexión'));
   }

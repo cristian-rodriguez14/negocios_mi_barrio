@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../config/map_config.dart';
-import '../../../domain/models/business.dart';
 import 'businesses_builder.dart';
+import 'map_position.dart';
 
 class BusinessMapScreen extends StatelessWidget {
   const BusinessMapScreen({super.key});
@@ -13,19 +13,14 @@ class BusinessMapScreen extends StatelessWidget {
     return BusinessesBuilder(
       builder: (context, businesses) => GoogleMap(
         initialCameraPosition: CameraPosition(
-          target: businesses.isEmpty
-              ? const LatLng(
-                  MapConfig.initialLatitude,
-                  MapConfig.initialLongitude,
-                )
-              : _positionOf(businesses.first),
+          target: initialMapPosition(businesses),
           zoom: MapConfig.initialZoom,
         ),
         markers: {
           for (final business in businesses)
             Marker(
               markerId: MarkerId(business.id),
-              position: _positionOf(business),
+              position: business.position,
               infoWindow: InfoWindow(
                 title: business.name,
                 snippet: business.address,
@@ -35,7 +30,4 @@ class BusinessMapScreen extends StatelessWidget {
       ),
     );
   }
-
-  static LatLng _positionOf(Business business) =>
-      LatLng(business.latitude, business.longitude);
 }

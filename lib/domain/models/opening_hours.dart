@@ -38,6 +38,12 @@ class TimeRange {
 
   bool get _crossesMidnight => close <= open;
 
+  /// Si comparte algún minuto con [other], cuando ambos abren el mismo día.
+  bool overlaps(TimeRange other) => open < other._end && other.open < _end;
+
+  /// Cierre en minutos desde la medianoche del día en que abre.
+  int get _end => _crossesMidnight ? close + 24 * 60 : close;
+
   /// Si [minute] cae en el turno, dentro del mismo día en que abre.
   bool containsSameDay(int minute) =>
       minute >= open && (_crossesMidnight || minute < close);

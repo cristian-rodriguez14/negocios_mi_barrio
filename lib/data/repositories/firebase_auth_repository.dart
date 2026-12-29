@@ -21,6 +21,9 @@ class FirebaseAuthRepository extends AuthRepository {
   String? get userName => _auth.currentUser?.displayName;
 
   @override
+  String? get userEmail => _auth.currentUser?.email;
+
+  @override
   Future<void> signIn({required String email, required String password}) =>
       _guard(
         () =>
@@ -45,6 +48,10 @@ class FirebaseAuthRepository extends AuthRepository {
       log('No se guardó el nombre', name: 'auth', error: error);
     }
   });
+
+  @override
+  Future<void> updateName(String name) =>
+      _guard(() async => _auth.currentUser?.updateDisplayName(name));
 
   @override
   Future<void> sendPasswordReset({required String email}) => _guard(() async {

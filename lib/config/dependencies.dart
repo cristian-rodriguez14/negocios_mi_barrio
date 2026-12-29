@@ -13,12 +13,15 @@ import 'sample_businesses.dart';
 
 List<SingleChildWidget> productionProviders() => providersFor(
   auth: FirebaseAuthRepository(FirebaseAuth.instance),
-  businesses: FirestoreBusinessRepository(FirebaseFirestore.instance),
+  businesses: FirestoreBusinessRepository(
+    FirebaseFirestore.instance,
+    FirebaseAuth.instance,
+  ),
 );
 
 List<SingleChildWidget> developmentProviders() => providersFor(
   auth: InMemoryAuthRepository(),
-  businesses: const InMemoryBusinessRepository(sampleBusinesses),
+  businesses: InMemoryBusinessRepository(sampleBusinesses),
 );
 
 /// Dependencias comunes a todos los entornos; solo cambia el origen de datos.
