@@ -42,11 +42,9 @@ void main() {
       openingHours: const OpeningHours({
         DateTime.monday: [TimeRange(open: 480, close: 1080)],
       }),
-      createdBy: 'uid',
     );
     final business = businessFromDocument('abc', data);
 
-    expect(data['createdBy'], 'uid');
     expect(business.name, 'Tienda');
     expect(business.category, BusinessCategory.groceries);
     expect(business.address, 'Calle 1');
@@ -71,6 +69,15 @@ void main() {
     final business = businessFromDocument('abc', document());
 
     expect(business.openingHours.shiftsByWeekday, isEmpty);
+  });
+
+  test('solo está eliminado si su estado es inactivo', () {
+    bool isActive(Object? status) =>
+        businessFromDocument('abc', {...document(), 'status': status}).isActive;
+
+    expect(isActive('active'), isTrue);
+    expect(isActive(null), isTrue);
+    expect(isActive('inactive'), isFalse);
   });
 
   test('rechaza documentos mal formados', () {

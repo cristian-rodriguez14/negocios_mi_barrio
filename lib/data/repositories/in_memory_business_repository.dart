@@ -2,8 +2,8 @@ import 'dart:async';
 
 import '../../domain/models/business.dart';
 import '../../domain/models/business_category.dart';
-import '../../domain/models/business_save.dart';
 import '../../domain/models/opening_hours.dart';
+import '../../domain/models/save_result.dart';
 import 'business_repository.dart';
 
 /// Negocios en memoria, para desarrollo y pruebas. Los que se agregan se
@@ -23,7 +23,7 @@ class InMemoryBusinessRepository implements BusinessRepository {
   });
 
   @override
-  Future<BusinessSaveStatus> addBusiness({
+  Future<SaveStatus> addBusiness({
     required String name,
     required BusinessCategory category,
     required String address,
@@ -44,6 +44,27 @@ class InMemoryBusinessRepository implements BusinessRepository {
       ),
     ];
     _changes.add(_businesses);
-    return BusinessSaveStatus.synced;
+    return SaveStatus.synced;
+  }
+
+  @override
+  Future<SaveStatus> updateBusiness(Business business) async => _replace(
+    business.id,
+    (current) => business.copyWith(isActive: current.isActive),
+  );
+
+  @override
+  Future<SaveStatus> setBusinessActive(
+    String id, {
+    required bool isActive,
+  }) async => _replace(id, (current) => current.copyWith(isActive: isActive));
+
+  SaveStatus _replace(String id, Business Function(Business current) change) {
+    _businesses = [
+      for (final business in _businesses)
+        business.id == id ? change(business) : business,
+    ];
+    _changes.add(_businesses);
+    return SaveStatus.synced;
   }
 }

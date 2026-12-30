@@ -8,7 +8,14 @@ import '../view_models/businesses_view_model.dart';
 
 /// Resuelve los estados de carga y error, y delega en [builder] el contenido.
 class BusinessesBuilder extends StatelessWidget {
-  const BusinessesBuilder({super.key, required this.builder});
+  const BusinessesBuilder({
+    super.key,
+    this.includeInactive = false,
+    required this.builder,
+  });
+
+  /// Si también entrega los negocios eliminados.
+  final bool includeInactive;
 
   final Widget Function(BuildContext context, List<Business> businesses)
   builder;
@@ -25,7 +32,9 @@ class BusinessesBuilder extends StatelessWidget {
         onRetry: viewModel.retry,
       );
     }
-    return switch (viewModel.businesses) {
+    return switch (includeInactive
+        ? viewModel.allBusinesses
+        : viewModel.businesses) {
       null => const Center(child: CircularProgressIndicator()),
       final businesses => builder(context, businesses),
     };

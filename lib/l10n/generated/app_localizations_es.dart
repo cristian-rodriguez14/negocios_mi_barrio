@@ -258,14 +258,148 @@ class AppLocalizationsEs extends AppLocalizations {
   String get businessSaved => 'Agregamos el negocio.';
 
   @override
-  String get businessPending =>
+  String get savePending =>
       'Lo guardamos en el teléfono. Se subirá cuando haya conexión.';
 
   @override
   String get businessPermissionDenied =>
-      'Tu cuenta no tiene permiso para agregar negocios.';
+      'Tu cuenta no tiene permiso para guardar negocios.';
 
   @override
   String get businessSaveError =>
       'No pudimos guardar el negocio. Inténtalo de nuevo.';
+
+  @override
+  String get editBusiness => 'Corregir negocio';
+
+  @override
+  String get businessUpdated => 'Guardamos los cambios del negocio.';
+
+  @override
+  String get adminTab => 'Administrar';
+
+  @override
+  String get businessesTab => 'Negocios';
+
+  @override
+  String get usersTab => 'Usuarios';
+
+  @override
+  String get activeBusinesses => 'Activos';
+
+  @override
+  String get deletedBusinesses => 'Eliminados';
+
+  @override
+  String get activeUsers => 'Activos';
+
+  @override
+  String get inactiveUsers => 'Desactivados';
+
+  @override
+  String get searchUsersHint => 'Buscar por nombre o correo';
+
+  @override
+  String get nothingToShow => 'No hay nada para mostrar.';
+
+  @override
+  String get usersLoadError => 'No pudimos cargar los usuarios.';
+
+  @override
+  String actionsFor(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get edit => 'Corregir';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String deleteBusinessQuestion(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String get deleteBusinessHelp =>
+      'Dejará de verse en la app. Podrás restaurarlo desde Eliminados.';
+
+  @override
+  String get businessDeleted => 'Eliminamos el negocio.';
+
+  @override
+  String get businessRestored => 'Restauramos el negocio.';
+
+  @override
+  String get you => 'Tú';
+
+  @override
+  String get role => 'Rol';
+
+  @override
+  String get changeRole => 'Cambiar rol';
+
+  @override
+  String get roleChanged => 'Cambiamos el rol.';
+
+  @override
+  String get roleUser => 'Usuario';
+
+  @override
+  String get roleUserHelp => 'Consulta los negocios.';
+
+  @override
+  String get roleAdmin => 'Administrador';
+
+  @override
+  String get roleAdminHelp => 'Agrega, corrige, elimina y restaura negocios.';
+
+  @override
+  String get roleSuperAdmin => 'Super admin';
+
+  @override
+  String get roleSuperAdminHelp => 'Además gestiona los usuarios y sus roles.';
+
+  @override
+  String get deactivate => 'Desactivar';
+
+  @override
+  String get activate => 'Reactivar';
+
+  @override
+  String deactivateUserQuestion(String name) {
+    return '¿Desactivar a $name?';
+  }
+
+  @override
+  String get deactivateUserHelp =>
+      'No podrá usar la app hasta que reactives su cuenta.';
+
+  @override
+  String get userDeactivated => 'Desactivamos la cuenta.';
+
+  @override
+  String get userActivated => 'Reactivamos la cuenta.';
+
+  @override
+  String get changePermissionDenied =>
+      'Tu cuenta no tiene permiso para hacer este cambio.';
+
+  @override
+  String get changeError => 'No pudimos guardar el cambio. Inténtalo de nuevo.';
+
+  @override
+  String get accountLoading =>
+      'Preparando tu cuenta. La primera vez necesitas conexión a internet.';
+
+  @override
+  String get accountLoadError => 'No pudimos cargar tu cuenta.';
+
+  @override
+  String get accountInactive =>
+      'Tu cuenta está desactivada. Pide a un administrador que la reactive.';
 }

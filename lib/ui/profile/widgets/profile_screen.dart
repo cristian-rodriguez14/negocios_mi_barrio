@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/user_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/view_models/auth_form_view_model.dart';
 import '../../auth/widgets/auth_failure_message.dart';
 import '../../auth/widgets/auth_validators.dart';
+import '../../core/widgets/user_role_label.dart';
 
 /// Datos del usuario. El nombre solo se puede cambiar al activar la edición.
 class ProfileScreen extends StatefulWidget {
@@ -53,6 +55,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final viewModel = context.watch<AuthFormViewModel>();
     final failure = viewModel.failure;
     final name = auth.userName ?? '';
+    final role = context.watch<UserRepository>().current?.role;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -87,6 +90,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: Text(l10n.email),
               subtitle: Text(auth.userEmail ?? ''),
             ),
+            if (role != null)
+              ListTile(
+                leading: const Icon(Icons.verified_user_outlined),
+                title: Text(l10n.role),
+                subtitle: Text(role.label(l10n)),
+              ),
             if (_isEditing) ...[
               if (failure != null)
                 Semantics(

@@ -2,35 +2,95 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cualquiera puede registrarse, así que tener cuenta no basta para
-    // escribir. Los administradores se definen en la consola de Firebase: un
-    // documento en `admins` cuyo ID es el UID del usuario.
+    // Cada cuenta tiene un documento en `users` con su rol y su estado. La app
+    // lo crea sin permisos; solo un super admin activo puede cambiarlos.
+    function account() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActive() {
+      return request.auth != null && account().status == 'active';
+    }
+
     function isAdmin() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return isActive() && account().role in ['admin', 'superAdmin'];
+    }
+
+    function isSuperAdmin() {
+      return isActive() && account().role == 'superAdmin';
     }
 
     function isText(value, maxLength) {
       return value is string && value.size() > 0 && value.size() <= maxLength;
     }
 
-    function isValidBusiness(data) {
-      return data.keys().hasOnly(
-          ['name', 'category', 'address', 'location', 'openingHours', 'createdBy'])
-        && isText(data.name, 100)
+    // El nombre puede faltar mientras se completa el registro.
+    function isUserName(value) {
+      return value is string && value.size() <= 100;
+    }
+
+    function isStatus(value) {
+      return value in ['active', 'inactive'];
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function hasValidDetails(data) {
+      return isText(data.name, 100)
         && isText(data.category, 30)
         && isText(data.address, 200)
         && data.location is latlng
         && data.openingHours is map
-        && data.openingHours.keys().hasOnly(['1', '2', '3', '4', '5', '6', '7'])
-        && data.createdBy == request.auth.uid;
+        && data.openingHours.keys().hasOnly(['1', '2', '3', '4', '5', '6', '7']);
+    }
+
+    match /users/{userId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isValidNewUser(data) {
+        return data.keys().hasOnly(['name', 'email', 'role', 'status', 'createdAt'])
+          && isUserName(data.name)
+          && data.email == request.auth.token.email
+          && data.role == 'user'
+          && data.status == 'active'
+          && data.createdAt == request.time;
+      }
+
+      allow get: if isOwner() || isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create: if isOwner() && isValidNewUser(request.resource.data);
+      // Nadie cambia su propio rol o estado, ni siquiera un super admin: así
+      // no puede quedarse la app sin ninguno por error.
+      allow update: if (isOwner() && isActive()
+          && changesOnly(['name'])
+          && isUserName(request.resource.data.name))
+        || (!isOwner() && isSuperAdmin()
+          && changesOnly(['role', 'status'])
+          && request.resource.data.role in ['user', 'admin', 'superAdmin']
+          && isStatus(request.resource.data.status));
+      allow delete: if false;
     }
 
     match /businesses/{businessId} {
-      allow read: if request.auth != null;
-      allow create: if isAdmin() && isValidBusiness(request.resource.data);
-      // Editar y borrar todavía se hace desde la consola.
-      allow update, delete: if false;
+      allow read: if isActive();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+          ['name', 'category', 'address', 'location', 'openingHours', 'createdBy', 'status'])
+        && hasValidDetails(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'active';
+      // Se corrigen los datos o se cambia el estado, nunca ambos a la vez.
+      allow update: if isAdmin()
+        && ((changesOnly(['name', 'category', 'address', 'location', 'openingHours'])
+            && hasValidDetails(request.resource.data))
+          || (changesOnly(['status'])
+            && isStatus(request.resource.data.status)));
+      // Eliminar es pasar el estado a `inactive`.
+      allow delete: if false;
     }
   }
 }

@@ -7,10 +7,22 @@ class InMemoryAuthRepository extends AuthRepository {
   InMemoryAuthRepository({bool isSignedIn = false}) : _isSignedIn = isSignedIn;
 
   static const demoEmail = 'demo@ejemplo.com';
+  static const adminEmail = 'admin@ejemplo.com';
+  static const neighborEmail = 'usuario@ejemplo.com';
+
+  /// La misma para las tres cuentas de ejemplo.
   static const demoPassword = 'demo1234';
 
-  final Map<String, String> _passwordsByEmail = {demoEmail: demoPassword};
-  final Map<String, String> _namesByEmail = {demoEmail: 'Demo'};
+  final Map<String, String> _passwordsByEmail = {
+    demoEmail: demoPassword,
+    adminEmail: demoPassword,
+    neighborEmail: demoPassword,
+  };
+  final Map<String, String> _namesByEmail = {
+    demoEmail: 'Demo',
+    adminEmail: 'Ana Admin',
+    neighborEmail: 'Luis Vecino',
+  };
   String _email = demoEmail;
   bool _isSignedIn;
 

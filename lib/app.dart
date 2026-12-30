@@ -14,7 +14,7 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late final GoRouter _router = createRouter(context.read());
+  late final GoRouter _router = createRouter(context.read(), context.read());
 
   @override
   void dispose() {

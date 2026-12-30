@@ -7,10 +7,11 @@ import 'package:negocios_mi_barrio/app.dart';
 import 'package:negocios_mi_barrio/config/dependencies.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_auth_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_business_repository.dart';
+import 'package:negocios_mi_barrio/data/repositories/in_memory_user_repository.dart';
 import 'package:negocios_mi_barrio/domain/models/business.dart';
 import 'package:negocios_mi_barrio/domain/models/business_category.dart';
-import 'package:negocios_mi_barrio/domain/models/business_save.dart';
 import 'package:negocios_mi_barrio/domain/models/opening_hours.dart';
+import 'package:negocios_mi_barrio/domain/models/save_result.dart';
 import 'package:negocios_mi_barrio/ui/businesses/widgets/business_card.dart';
 import 'package:provider/provider.dart';
 
@@ -30,11 +31,13 @@ void main() {
     WidgetTester tester,
     InMemoryBusinessRepository repository,
   ) async {
+    final auth = InMemoryAuthRepository(isSignedIn: true);
     await tester.pumpWidget(
       MultiProvider(
         providers: providersFor(
-          auth: InMemoryAuthRepository(isSignedIn: true),
+          auth: auth,
           businesses: repository,
+          users: InMemoryUserRepository(auth),
         ),
         child: const App(),
       ),
@@ -127,23 +130,20 @@ void main() {
   testWidgets('sin permiso avisa y conserva lo escrito', (tester) async {
     await openForm(
       tester,
-      _StubSaveRepository(() => throw BusinessSaveFailure.permissionDenied),
+      _StubSaveRepository(() => throw SaveFailure.permissionDenied),
     );
     await fillRequired(tester);
     await tap(tester, save);
 
     expect(
-      find.text('Tu cuenta no tiene permiso para agregar negocios.'),
+      find.text('Tu cuenta no tiene permiso para guardar negocios.'),
       findsOneWidget,
     );
     expect(find.text('Calle 9 # 1-10'), findsOneWidget);
   });
 
   testWidgets('sin conexión avisa que se subirá después', (tester) async {
-    await openForm(
-      tester,
-      _StubSaveRepository(() => BusinessSaveStatus.pending),
-    );
+    await openForm(tester, _StubSaveRepository(() => SaveStatus.pending));
     await fillRequired(tester);
     await tap(tester, save);
 
@@ -161,10 +161,10 @@ Future<List<Business>> _saved(
 class _StubSaveRepository extends InMemoryBusinessRepository {
   _StubSaveRepository(this._save) : super(const <Business>[]);
 
-  final BusinessSaveStatus Function() _save;
+  final SaveStatus Function() _save;
 
   @override
-  Future<BusinessSaveStatus> addBusiness({
+  Future<SaveStatus> addBusiness({
     required String name,
     required BusinessCategory category,
     required String address,

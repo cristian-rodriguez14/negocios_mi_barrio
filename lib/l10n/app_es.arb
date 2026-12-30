@@ -100,7 +100,69 @@
   "shiftOverlaps": "Ese turno se cruza con otro del mismo día.",
   "saveBusiness": "Guardar negocio",
   "businessSaved": "Agregamos el negocio.",
-  "businessPending": "Lo guardamos en el teléfono. Se subirá cuando haya conexión.",
-  "businessPermissionDenied": "Tu cuenta no tiene permiso para agregar negocios.",
-  "businessSaveError": "No pudimos guardar el negocio. Inténtalo de nuevo."
+  "savePending": "Lo guardamos en el teléfono. Se subirá cuando haya conexión.",
+  "businessPermissionDenied": "Tu cuenta no tiene permiso para guardar negocios.",
+  "businessSaveError": "No pudimos guardar el negocio. Inténtalo de nuevo.",
+  "editBusiness": "Corregir negocio",
+  "businessUpdated": "Guardamos los cambios del negocio.",
+  "adminTab": "Administrar",
+  "businessesTab": "Negocios",
+  "usersTab": "Usuarios",
+  "activeBusinesses": "Activos",
+  "deletedBusinesses": "Eliminados",
+  "activeUsers": "Activos",
+  "inactiveUsers": "Desactivados",
+  "searchUsersHint": "Buscar por nombre o correo",
+  "nothingToShow": "No hay nada para mostrar.",
+  "usersLoadError": "No pudimos cargar los usuarios.",
+  "actionsFor": "Opciones de {name}",
+  "@actionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Corregir",
+  "delete": "Eliminar",
+  "restore": "Restaurar",
+  "deleteBusinessQuestion": "¿Eliminar {name}?",
+  "@deleteBusinessQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBusinessHelp": "Dejará de verse en la app. Podrás restaurarlo desde Eliminados.",
+  "businessDeleted": "Eliminamos el negocio.",
+  "businessRestored": "Restauramos el negocio.",
+  "you": "Tú",
+  "role": "Rol",
+  "changeRole": "Cambiar rol",
+  "roleChanged": "Cambiamos el rol.",
+  "roleUser": "Usuario",
+  "roleUserHelp": "Consulta los negocios.",
+  "roleAdmin": "Administrador",
+  "roleAdminHelp": "Agrega, corrige, elimina y restaura negocios.",
+  "roleSuperAdmin": "Super admin",
+  "roleSuperAdminHelp": "Además gestiona los usuarios y sus roles.",
+  "deactivate": "Desactivar",
+  "activate": "Reactivar",
+  "deactivateUserQuestion": "¿Desactivar a {name}?",
+  "@deactivateUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deactivateUserHelp": "No podrá usar la app hasta que reactives su cuenta.",
+  "userDeactivated": "Desactivamos la cuenta.",
+  "userActivated": "Reactivamos la cuenta.",
+  "changePermissionDenied": "Tu cuenta no tiene permiso para hacer este cambio.",
+  "changeError": "No pudimos guardar el cambio. Inténtalo de nuevo.",
+  "accountLoading": "Preparando tu cuenta. La primera vez necesitas conexión a internet.",
+  "accountLoadError": "No pudimos cargar tu cuenta.",
+  "accountInactive": "Tu cuenta está desactivada. Pide a un administrador que la reactive."
 }

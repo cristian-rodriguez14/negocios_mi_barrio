@@ -5,6 +5,7 @@ import 'package:negocios_mi_barrio/app.dart';
 import 'package:negocios_mi_barrio/config/dependencies.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_auth_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_business_repository.dart';
+import 'package:negocios_mi_barrio/data/repositories/in_memory_user_repository.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/fake_google_maps.dart';
@@ -23,6 +24,7 @@ void main() {
         providers: providersFor(
           auth: auth,
           businesses: InMemoryBusinessRepository(const []),
+          users: InMemoryUserRepository(auth),
         ),
         child: const App(),
       ),
@@ -106,6 +108,9 @@ void main() {
     await tap(tester, submit('Crear cuenta'));
 
     expect(find.text('¡Hola, Ana!'), findsOneWidget);
+    // Una cuenta nueva solo puede consultar.
+    expect(find.text('Agregar negocio'), findsNothing);
+    expect(find.text('Administrar'), findsNothing);
   });
 
   testWidgets('no permite registrar un correo que ya tiene cuenta', (

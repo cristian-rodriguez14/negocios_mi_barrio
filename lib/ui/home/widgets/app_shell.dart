@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../data/repositories/user_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../routing/routes.dart';
 import '../../businesses/view_models/businesses_view_model.dart';
@@ -13,6 +14,7 @@ class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
   static const _profileIndex = 2;
+  static const _adminIndex = 3;
 
   final StatefulNavigationShell navigationShell;
 
@@ -27,6 +29,9 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final canManageBusinesses =
+        context.watch<UserRepository>().current?.canManageBusinesses ?? false;
+    final index = navigationShell.currentIndex;
 
     return Scaffold(
       appBar: AppBar(
@@ -36,7 +41,7 @@ class AppShell extends StatelessWidget {
       body: navigationShell,
       // Al centro, para no tapar los controles de zoom del mapa.
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: navigationShell.currentIndex == _profileIndex
+      floatingActionButton: !canManageBusinesses || index == _profileIndex
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _addBusiness(context),
@@ -44,7 +49,7 @@ class AppShell extends StatelessWidget {
               label: Text(l10n.addBusiness),
             ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
+        selectedIndex: index,
         onDestinationSelected: navigationShell.goBranch,
         destinations: [
           NavigationDestination(
@@ -62,6 +67,14 @@ class AppShell extends StatelessWidget {
             selectedIcon: const Icon(Icons.person),
             label: l10n.profileTab,
           ),
+          // Al perder el rol, la pestaña abierta sigue un instante más, hasta
+          // que el router lleva al inicio.
+          if (canManageBusinesses || index == _adminIndex)
+            NavigationDestination(
+              icon: const Icon(Icons.admin_panel_settings_outlined),
+              selectedIcon: const Icon(Icons.admin_panel_settings),
+              label: l10n.adminTab,
+            ),
         ],
       ),
     );

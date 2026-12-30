@@ -4,19 +4,20 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../domain/models/business_category.dart';
-import '../../../domain/models/business_save.dart';
 import '../../../domain/models/opening_hours.dart';
+import '../../../domain/models/save_result.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../view_models/business_form_view_model.dart';
 import 'business_category_style.dart';
 import 'location_field.dart';
+import 'map_position.dart';
 import 'opening_hours_field.dart';
 
 /// Los mismos límites que valida `firestore.rules`.
 const _maxNameLength = 100;
 const _maxAddressLength = 200;
 
-/// Formulario para agregar un negocio.
+/// Formulario para agregar un negocio o corregir uno existente.
 class BusinessFormScreen extends StatefulWidget {
   const BusinessFormScreen({super.key, required this.initialMapPosition});
 
@@ -28,11 +29,13 @@ class BusinessFormScreen extends StatefulWidget {
 
 class _BusinessFormScreenState extends State<BusinessFormScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _name = TextEditingController();
-  final _address = TextEditingController();
-  BusinessCategory? _category;
-  LatLng? _position;
-  OpeningHours _openingHours = const OpeningHours({});
+  late final _editing = context.read<BusinessFormViewModel>().editing;
+  late final _name = TextEditingController(text: _editing?.name);
+  late final _address = TextEditingController(text: _editing?.address);
+  late BusinessCategory? _category = _editing?.category;
+  late LatLng? _position = _editing?.position;
+  late OpeningHours _openingHours =
+      _editing?.openingHours ?? const OpeningHours({});
 
   @override
   void dispose() {
@@ -59,8 +62,9 @@ class _BusinessFormScreenState extends State<BusinessFormScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(switch (status) {
-          BusinessSaveStatus.synced => l10n.businessSaved,
-          BusinessSaveStatus.pending => l10n.businessPending,
+          SaveStatus.synced =>
+            _editing == null ? l10n.businessSaved : l10n.businessUpdated,
+          SaveStatus.pending => l10n.savePending,
         }),
       ),
     );
@@ -77,7 +81,9 @@ class _BusinessFormScreenState extends State<BusinessFormScreen> {
         (value ?? '').trim().isEmpty ? l10n.fieldRequired : null;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.addBusiness)),
+      appBar: AppBar(
+        title: Text(_editing == null ? l10n.addBusiness : l10n.editBusiness),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -99,6 +105,7 @@ class _BusinessFormScreenState extends State<BusinessFormScreen> {
                   validator: required,
                 ),
                 DropdownButtonFormField<BusinessCategory>(
+                  value: _category,
                   decoration: InputDecoration(labelText: l10n.category),
                   items: [
                     for (final category in BusinessCategory.values)
@@ -129,6 +136,7 @@ class _BusinessFormScreenState extends State<BusinessFormScreen> {
                 ),
                 LocationField(
                   initialMapPosition: widget.initialMapPosition,
+                  initialValue: _position,
                   onChanged: (position) => _position = position,
                 ),
                 OpeningHoursField(
@@ -140,9 +148,9 @@ class _BusinessFormScreenState extends State<BusinessFormScreen> {
                     liveRegion: true,
                     child: Text(
                       switch (failure) {
-                        BusinessSaveFailure.permissionDenied =>
+                        SaveFailure.permissionDenied =>
                           l10n.businessPermissionDenied,
-                        BusinessSaveFailure.unknown => l10n.businessSaveError,
+                        SaveFailure.unknown => l10n.businessSaveError,
                       },
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,

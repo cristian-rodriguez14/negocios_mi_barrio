@@ -7,6 +7,7 @@ import 'package:negocios_mi_barrio/config/sample_businesses.dart';
 import 'package:negocios_mi_barrio/data/repositories/business_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_auth_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_business_repository.dart';
+import 'package:negocios_mi_barrio/data/repositories/in_memory_user_repository.dart';
 import 'package:negocios_mi_barrio/domain/models/business.dart';
 import 'package:negocios_mi_barrio/ui/businesses/widgets/business_card.dart';
 import 'package:provider/provider.dart';
@@ -22,11 +23,13 @@ void main() {
     WidgetTester tester,
     BusinessRepository repository,
   ) async {
+    final auth = InMemoryAuthRepository(isSignedIn: true);
     await tester.pumpWidget(
       MultiProvider(
         providers: providersFor(
-          auth: InMemoryAuthRepository(isSignedIn: true),
+          auth: auth,
           businesses: repository,
+          users: InMemoryUserRepository(auth),
         ),
         child: const App(),
       ),

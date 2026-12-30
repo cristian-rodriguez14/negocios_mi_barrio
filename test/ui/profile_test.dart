@@ -5,6 +5,7 @@ import 'package:negocios_mi_barrio/app.dart';
 import 'package:negocios_mi_barrio/config/dependencies.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_auth_repository.dart';
 import 'package:negocios_mi_barrio/data/repositories/in_memory_business_repository.dart';
+import 'package:negocios_mi_barrio/data/repositories/in_memory_user_repository.dart';
 import 'package:negocios_mi_barrio/domain/models/auth_failure.dart';
 import 'package:provider/provider.dart';
 
@@ -27,6 +28,7 @@ void main() {
         providers: providersFor(
           auth: auth,
           businesses: InMemoryBusinessRepository(const []),
+          users: InMemoryUserRepository(auth),
         ),
         child: const App(),
       ),
@@ -39,6 +41,7 @@ void main() {
     await openProfile(tester, InMemoryAuthRepository(isSignedIn: true));
     expect(find.text('Demo'), findsOneWidget);
     expect(find.text(InMemoryAuthRepository.demoEmail), findsOneWidget);
+    expect(find.text('Super admin'), findsOneWidget);
     expect(find.byType(TextFormField), findsNothing);
     expect(find.text('Agregar negocio'), findsNothing);
 

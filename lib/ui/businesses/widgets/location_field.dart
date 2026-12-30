@@ -9,10 +9,12 @@ class LocationField extends StatelessWidget {
   const LocationField({
     super.key,
     required this.initialMapPosition,
+    this.initialValue,
     required this.onChanged,
   });
 
   final LatLng initialMapPosition;
+  final LatLng? initialValue;
   final ValueChanged<LatLng> onChanged;
 
   Future<void> _pick(FormFieldState<LatLng> field) async {
@@ -35,6 +37,7 @@ class LocationField extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return FormField<LatLng>(
+      initialValue: initialValue,
       validator: (value) => value == null ? l10n.pointRequired : null,
       builder: (field) => InputDecorator(
         decoration: InputDecoration(

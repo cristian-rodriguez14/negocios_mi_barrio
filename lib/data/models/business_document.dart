@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/models/business.dart';
 import '../../domain/models/business_category.dart';
 import '../../domain/models/opening_hours.dart';
+import 'record_status.dart';
 
 /// Convierte un documento de la colección `businesses` en un [Business].
 ///
@@ -14,6 +15,7 @@ import '../../domain/models/opening_hours.dart';
 /// category: string  // opcional, un nombre de BusinessCategory
 /// openingHours: { "1": [{ open: 480, close: 1080 }], ... }  // opcional
 /// createdBy: string  // UID de quien lo agregó; falta en los de la consola
+/// status: string  // active o inactive; si falta, está activo
 /// ```
 /// Lanza [FormatException] si el documento no cumple el formato.
 Business businessFromDocument(String id, Map<String, dynamic> data) {
@@ -33,12 +35,13 @@ Business businessFromDocument(String id, Map<String, dynamic> data) {
         latitude: location.latitude,
         longitude: location.longitude,
         openingHours: _openingHours(data['openingHours']),
+        isActive: data['status'] != RecordStatus.inactive,
       ),
     _ => throw const FormatException('Faltan name, address o location'),
   };
 }
 
-/// Inverso de [businessFromDocument], para guardar un negocio nuevo.
+/// Los datos de un negocio que se escriben en el formulario.
 Map<String, dynamic> businessToDocument({
   required String name,
   required BusinessCategory category,
@@ -46,7 +49,6 @@ Map<String, dynamic> businessToDocument({
   required double latitude,
   required double longitude,
   required OpeningHours openingHours,
-  required String createdBy,
 }) => {
   'name': name,
   'category': category.name,
@@ -59,7 +61,6 @@ Map<String, dynamic> businessToDocument({
         for (final shift in shifts) {'open': shift.open, 'close': shift.close},
       ],
   },
-  'createdBy': createdBy,
 };
 
 OpeningHours _openingHours(Object? value) => switch (value) {

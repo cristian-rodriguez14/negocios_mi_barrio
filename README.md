@@ -20,7 +20,7 @@ App Flutter para ubicar en un mapa los negocios del barrio, con su dirección y 
    flutter run                                # datos reales de Firestore
    ```
 
-   Con los datos de ejemplo puedes entrar con `demo@ejemplo.com` y `demo1234`. En esta versión la sesión se pierde al cerrar la app; con Firebase se conserva hasta que el usuario la cierra.
+   Con los datos de ejemplo hay una cuenta por rol, todas con la clave `demo1234`: `demo@ejemplo.com` (super admin), `admin@ejemplo.com` y `usuario@ejemplo.com`. En esta versión la sesión se pierde al cerrar la app; con Firebase se conserva hasta que el usuario la cierra.
 
 ### Preparar Firebase
 
@@ -28,10 +28,21 @@ La versión con datos reales necesita, en la consola de Firebase:
 
 1. **Authentication**: habilitar el proveedor *Correo electrónico/contraseña*.
 2. **Firestore Database**: crear la base (es distinta de Realtime Database) y publicar `firestore.rules`, pegándolo en la pestaña *Reglas* o con `firebase deploy --only firestore:rules`.
+3. **Primer super admin**: entrar una vez a la app con tu cuenta, abrir en Firestore el documento de la colección `users` que tenga tu correo y cambiar el campo `role` de `user` a `superAdmin`, con esa misma mayúscula. Solo hace falta una vez: los demás roles se asignan desde la app.
 
-3. **Permiso para agregar negocios**: copiar tu *UID* de *Authentication > Users* y crear en Firestore la colección `admins` con un documento cuyo ID sea ese UID. Puede quedar sin campos.
+### Roles
 
-Las reglas permiten leer a quien tenga cuenta y agregar negocios solo a quien esté en `admins`. Editar o borrar un negocio todavía se hace desde la consola. El formato de la colección `businesses` está en `lib/data/models/business_document.dart`.
+| Rol | En Firestore | Qué puede hacer |
+|---|---|---|
+| Usuario | `user` | Consultar los negocios. Es el rol de toda cuenta nueva. |
+| Administrador | `admin` | Además, agregar, corregir, eliminar y restaurar negocios. |
+| Super admin | `superAdmin` | Además, cambiar el rol de los usuarios y desactivar o reactivar sus cuentas. |
+
+- La gestión está en la pestaña **Administrar**, que solo ven los administradores y los super admins. `firestore.rules` aplica los mismos permisos en el servidor.
+- Nada se borra: eliminar un negocio o desactivar una cuenta cambia su campo `status` a `inactive`. La app oculta los negocios eliminados, pero las reglas no impiden que una cuenta activa los lea.
+- Nadie puede cambiar su propio rol o estado. Así siempre queda al menos un super admin.
+
+Los formatos de las colecciones están en `lib/data/models/`, en `business_document.dart` y `user_document.dart`.
 
 ## Estructura
 
@@ -45,16 +56,18 @@ lib/
   config/                 Dependencias por entorno y constantes
   routing/                Rutas de la app (go_router)
   l10n/                   Textos en español; `generated/` se crea solo
-  domain/models/          Business, OpeningHours, categorías y AuthFailure, sin Flutter ni Firebase
+  domain/models/          Business, OpeningHours, UserAccount y sus roles, entre otros, sin Flutter ni Firebase
   data/
     models/               Conversión entre Firestore y el dominio
-    repositories/         Contratos de negocios y de sesión, y sus implementaciones
+    repositories/         Contratos de negocios, usuarios y sesión, y sus implementaciones
   ui/
     core/                 Tema y widgets compartidos
     auth/                 Inicio de sesión, registro y recuperar contraseña
+    account/              Aviso de cuenta cargando o desactivada
+    admin/                Gestión de negocios y usuarios
     home/                 Pantalla principal y navegación inferior
     profile/              Datos del usuario y su edición
-    businesses/           Mapa, tarjeta y formulario para agregar negocios
+    businesses/           Mapa, tarjeta y formulario para agregar o corregir negocios
       view_models/        Estado de las pantallas
       widgets/            Pantallas y sus partes
 test/                     Mismo orden que lib/

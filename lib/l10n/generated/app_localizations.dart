@@ -568,16 +568,16 @@ abstract class AppLocalizations {
   /// **'Agregamos el negocio.'**
   String get businessSaved;
 
-  /// No description provided for @businessPending.
+  /// No description provided for @savePending.
   ///
   /// In es, this message translates to:
   /// **'Lo guardamos en el teléfono. Se subirá cuando haya conexión.'**
-  String get businessPending;
+  String get savePending;
 
   /// No description provided for @businessPermissionDenied.
   ///
   /// In es, this message translates to:
-  /// **'Tu cuenta no tiene permiso para agregar negocios.'**
+  /// **'Tu cuenta no tiene permiso para guardar negocios.'**
   String get businessPermissionDenied;
 
   /// No description provided for @businessSaveError.
@@ -585,6 +585,252 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pudimos guardar el negocio. Inténtalo de nuevo.'**
   String get businessSaveError;
+
+  /// No description provided for @editBusiness.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir negocio'**
+  String get editBusiness;
+
+  /// No description provided for @businessUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardamos los cambios del negocio.'**
+  String get businessUpdated;
+
+  /// No description provided for @adminTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrar'**
+  String get adminTab;
+
+  /// No description provided for @businessesTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Negocios'**
+  String get businessesTab;
+
+  /// No description provided for @usersTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get usersTab;
+
+  /// No description provided for @activeBusinesses.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get activeBusinesses;
+
+  /// No description provided for @deletedBusinesses.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminados'**
+  String get deletedBusinesses;
+
+  /// No description provided for @activeUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get activeUsers;
+
+  /// No description provided for @inactiveUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivados'**
+  String get inactiveUsers;
+
+  /// No description provided for @searchUsersHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o correo'**
+  String get searchUsersHint;
+
+  /// No description provided for @nothingToShow.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay nada para mostrar.'**
+  String get nothingToShow;
+
+  /// No description provided for @usersLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar los usuarios.'**
+  String get usersLoadError;
+
+  /// No description provided for @actionsFor.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones de {name}'**
+  String actionsFor(String name);
+
+  /// No description provided for @edit.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
+
+  /// No description provided for @restore.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar'**
+  String get restore;
+
+  /// No description provided for @deleteBusinessQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar {name}?'**
+  String deleteBusinessQuestion(String name);
+
+  /// No description provided for @deleteBusinessHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejará de verse en la app. Podrás restaurarlo desde Eliminados.'**
+  String get deleteBusinessHelp;
+
+  /// No description provided for @businessDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminamos el negocio.'**
+  String get businessDeleted;
+
+  /// No description provided for @businessRestored.
+  ///
+  /// In es, this message translates to:
+  /// **'Restauramos el negocio.'**
+  String get businessRestored;
+
+  /// No description provided for @you.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get you;
+
+  /// No description provided for @role.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol'**
+  String get role;
+
+  /// No description provided for @changeRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar rol'**
+  String get changeRole;
+
+  /// No description provided for @roleChanged.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiamos el rol.'**
+  String get roleChanged;
+
+  /// No description provided for @roleUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get roleUser;
+
+  /// No description provided for @roleUserHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta los negocios.'**
+  String get roleUserHelp;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrador'**
+  String get roleAdmin;
+
+  /// No description provided for @roleAdminHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega, corrige, elimina y restaura negocios.'**
+  String get roleAdminHelp;
+
+  /// No description provided for @roleSuperAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Super admin'**
+  String get roleSuperAdmin;
+
+  /// No description provided for @roleSuperAdminHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Además gestiona los usuarios y sus roles.'**
+  String get roleSuperAdminHelp;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get deactivate;
+
+  /// No description provided for @activate.
+  ///
+  /// In es, this message translates to:
+  /// **'Reactivar'**
+  String get activate;
+
+  /// No description provided for @deactivateUserQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar a {name}?'**
+  String deactivateUserQuestion(String name);
+
+  /// No description provided for @deactivateUserHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'No podrá usar la app hasta que reactives su cuenta.'**
+  String get deactivateUserHelp;
+
+  /// No description provided for @userDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivamos la cuenta.'**
+  String get userDeactivated;
+
+  /// No description provided for @userActivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Reactivamos la cuenta.'**
+  String get userActivated;
+
+  /// No description provided for @changePermissionDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta no tiene permiso para hacer este cambio.'**
+  String get changePermissionDenied;
+
+  /// No description provided for @changeError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar el cambio. Inténtalo de nuevo.'**
+  String get changeError;
+
+  /// No description provided for @accountLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando tu cuenta. La primera vez necesitas conexión a internet.'**
+  String get accountLoading;
+
+  /// No description provided for @accountLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tu cuenta.'**
+  String get accountLoadError;
+
+  /// No description provided for @accountInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta está desactivada. Pide a un administrador que la reactive.'**
+  String get accountInactive;
 }
 
 class _AppLocalizationsDelegate

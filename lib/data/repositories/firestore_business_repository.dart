@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -6,17 +5,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../domain/models/business.dart';
 import '../../domain/models/business_category.dart';
-import '../../domain/models/business_save.dart';
 import '../../domain/models/opening_hours.dart';
+import '../../domain/models/save_result.dart';
 import '../models/business_document.dart';
+import '../models/record_status.dart';
 import 'business_repository.dart';
+import 'firestore_save.dart';
 
 class FirestoreBusinessRepository implements BusinessRepository {
   const FirestoreBusinessRepository(this._firestore, this._auth);
-
-  /// Sin conexión, Firestore guarda en el teléfono y no responde hasta
-  /// sincronizar; pasado este tiempo se da por pendiente.
-  static const _syncTimeout = Duration(seconds: 8);
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -31,7 +28,7 @@ class FirestoreBusinessRepository implements BusinessRepository {
       .map((snapshot) => snapshot.docs.map(_parse).nonNulls.toList());
 
   @override
-  Future<BusinessSaveStatus> addBusiness({
+  Future<SaveStatus> addBusiness({
     required String name,
     required BusinessCategory category,
     required String address,
@@ -40,32 +37,47 @@ class FirestoreBusinessRepository implements BusinessRepository {
     required OpeningHours openingHours,
   }) async {
     final userId = _auth.currentUser?.uid;
-    if (userId == null) throw BusinessSaveFailure.permissionDenied;
+    if (userId == null) throw SaveFailure.permissionDenied;
 
-    try {
-      await _businesses
-          .add(
-            businessToDocument(
-              name: name,
-              category: category,
-              address: address,
-              latitude: latitude,
-              longitude: longitude,
-              openingHours: openingHours,
-              createdBy: userId,
-            ),
-          )
-          .timeout(_syncTimeout);
-      return BusinessSaveStatus.synced;
-    } on TimeoutException {
-      return BusinessSaveStatus.pending;
-    } on FirebaseException catch (error, stackTrace) {
-      log(error.code, name: 'firestore', error: error, stackTrace: stackTrace);
-      throw error.code == 'permission-denied'
-          ? BusinessSaveFailure.permissionDenied
-          : BusinessSaveFailure.unknown;
-    }
+    return firestoreSave(
+      _businesses.add({
+        ...businessToDocument(
+          name: name,
+          category: category,
+          address: address,
+          latitude: latitude,
+          longitude: longitude,
+          openingHours: openingHours,
+        ),
+        'createdBy': userId,
+        'status': RecordStatus.active,
+      }),
+    );
   }
+
+  @override
+  Future<SaveStatus> updateBusiness(Business business) => firestoreSave(
+    _businesses
+        .doc(business.id)
+        .update(
+          businessToDocument(
+            name: business.name,
+            category: business.category,
+            address: business.address,
+            latitude: business.latitude,
+            longitude: business.longitude,
+            openingHours: business.openingHours,
+          ),
+        ),
+  );
+
+  @override
+  Future<SaveStatus> setBusinessActive(String id, {required bool isActive}) =>
+      firestoreSave(
+        _businesses.doc(id).update({
+          'status': RecordStatus.of(isActive: isActive),
+        }),
+      );
 
   /// Un documento mal formado se registra y se omite, para que no impida ver
   /// los demás negocios.
